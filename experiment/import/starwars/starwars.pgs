@@ -1,0 +1,137 @@
+CREATE NODE TYPE
+( CharacterType : Character {
+    created     String,
+    edited      String,
+    url         String,
+    name        String,
+    birth_year  String,
+    eye_color   String,
+    OPTIONAL height      String, -- added optional since not all data has these props
+    gender      String,
+    skin_color  String,
+    OPTIONAL mass        String, -- added optional since not all data has these props
+    hair_color  String,
+    id          String -- added because present in data
+} );
+
+CREATE NODE TYPE
+( FilmType : Film {
+    created       String,
+    edited        String,
+    url           String,
+    producer      String,
+    title         String,
+    release_date  String,
+    director      String,
+    opening_crawl String,
+    episode_id    String,
+    id          String -- added because present in data
+} );
+
+CREATE NODE TYPE
+( PlanetType : Planet {
+    created          String,
+    edited           String,
+    url              String,
+    name             String,
+    gravity          String,
+    terrain          String,
+    OPTIONAL diameter         String, -- added optional since not all data has these props
+    OPTIONAL climate          String, -- added optional since not all data has these props
+    OPTIONAL population       String, -- added optional since not all data has these props
+    OPTIONAL rotation_period  String, -- added optional since not all data has these props
+    OPTIONAL orbital_period   String, -- added optional since not all data has these props
+    OPTIONAL surface_water    String, -- added optional since not all data has these props
+    id          String -- added because present in data
+} );
+
+CREATE NODE TYPE
+( SpeciesType : Species {
+    created          String,
+    edited           String,
+    url              String,
+    name             String,
+    OPTIONAL average_height   String, -- added optional since not all data has these props
+    OPTIONAL average_lifespan String, -- added optional since not all data has these props
+    skin_colors      String,
+    hair_colors      String,
+    eye_colors       String,
+    classification   String,
+    language         String,
+    designation      String,
+    id          String -- added because present in data
+} );
+
+
+CREATE NODE TYPE
+( StarshipType : Starship {
+    consumables            String,
+    created                String,
+    edited                 String,
+    url                    String,
+    name                   String,
+    model                  String,
+    manufacturer           String,
+    starship_class         String,
+    id          String, -- added because present in data
+    OPTIONAL hyperdrive_rating      String, -- added optional since not all data has these props
+    OPTIONAL MGLT                   String, -- added optional since not all data has these props
+    OPTIONAL cargo_capacity         String, -- added optional since not all data has these props
+    OPTIONAL passengers             String, -- added optional since not all data has these props
+    OPTIONAL cost_in_credits        String, -- added optional since not all data has these props
+    OPTIONAL max_atmosphering_speed String, -- added optional since not all data has these props
+    OPTIONAL length                 String, -- added optional since not all data has these props
+    OPTIONAL crew                   String -- added optional since not all data has these props
+} );
+
+CREATE NODE TYPE
+( VehicleType : Vehicle {
+    consumables            String,
+    created                String,
+    edited                 String,
+    url                    String,
+    name                   String,
+    model                  String,
+    manufacturer           String,
+    vehicle_class          String,
+    id          String, -- added because present in data
+    OPTIONAL cargo_capacity         String, -- added optional since not all data has these props
+    OPTIONAL passengers             String, -- added optional since not all data has these props
+    OPTIONAL cost_in_credits        String, -- added optional since not all data has these props
+    OPTIONAL max_atmosphering_speed String, -- added optional since not all data has these props
+    OPTIONAL length                 String, -- added optional since not all data has these props
+    OPTIONAL crew                   String -- added optional since not all data has these props
+} );
+
+CREATE EDGE TYPE
+( : @CharacterType
+| @VehicleType
+| @StarshipType
+| @PlanetType
+| @SpeciesType
+)-[AppreadInType :APPEARED_IN]->( : @FilmType );
+
+CREATE EDGE TYPE
+( : @CharacterType
+| @SpeciesType
+)-[HomeworldType :HOMEWORLD]->( : @PlanetType );
+
+CREATE EDGE TYPE
+( : @CharacterType )-[OfType :OF]->( : @SpeciesType );
+
+CREATE EDGE TYPE
+( : @CharacterType )-[PilotType :PILOT]->( : @StarshipType | @VehicleType );
+
+CREATE GRAPH TYPE STARWARS LOOSE {
+    CharacterType,
+    FilmType,
+    PlanetType,
+    SpeciesType,
+    StarshipType,
+    VehicleType,
+
+    AppearedInType,
+    HomeworldType,
+    OfType,
+    PilotType
+};

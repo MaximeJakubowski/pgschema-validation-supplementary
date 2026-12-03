@@ -1,0 +1,158 @@
+CREATE NODE TYPE
+( AreaType : Area {
+    OPTIONAL id STRING,
+    areaCode STRING
+} );
+CREATE NODE TYPE
+( CrimeType : Crime {
+    OPTIONAL id STRING,
+    last_outcome STRING,
+    date STRING,
+    OPTIONAL source_id STRING,
+    OPTIONAL type STRING,
+    OPTIONAL note STRING,
+    OPTIONAL charge STRING
+} );
+CREATE NODE TYPE
+( EmailType : Email {
+    OPTIONAL id STRING,
+    email_address STRING
+} );
+CREATE NODE TYPE
+( LocationType : Location {
+    OPTIONAL id STRING,
+    address STRING,
+    postcode STRING,
+    latitude STRING,
+    longitude STRING
+} );
+CREATE NODE TYPE
+( ObjectType : Object {
+    OPTIONAL id STRING,
+    type STRING,
+    description STRING,
+    OPTIONAL source_id STRING
+} );
+CREATE NODE TYPE
+( OfficerType : Officer {
+    OPTIONAL id STRING,
+    rank STRING,
+    surname STRING,
+    badge_no STRING,
+    name STRING
+} );
+CREATE NODE TYPE
+( PersonType : Person {
+    OPTIONAL id STRING,
+    surname STRING,
+    name STRING,
+    OPTIONAL nhs_no STRING,
+    OPTIONAL age STRING
+} );
+CREATE NODE TYPE
+( PhoneCallType : PhoneCall {
+    OPTIONAL id STRING,
+    call_type STRING,
+    call_time STRING,
+    call_date STRING,
+    call_duration STRING
+} );
+CREATE NODE TYPE
+( PhoneType : Phone {
+    OPTIONAL id STRING,
+    phoneNo STRING
+} );
+CREATE NODE TYPE
+( PostCodeType : PostCode {
+    OPTIONAL id STRING,
+    code STRING
+} );
+CREATE NODE TYPE
+( VehicleType : Vehicle {
+    OPTIONAL id STRING,
+    reg STRING,
+    model STRING,
+    year STRING, -- used to be LONG
+    make STRING
+} );
+
+
+CREATE EDGE TYPE
+( : @PhoneCallType )-[CalledType :CALLED]->( : @PhoneType );
+
+CREATE EDGE TYPE
+( : @PhoneCallType )-[CallerType :CALLER]->( : @PhoneType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[CurrentAddressType :CURRENT_ADDRESS]->( : @LocationType );
+
+CREATE EDGE TYPE
+( : @LocationType )-[HasPostcodeType :HAS_POSTCODE]->( : @PostCodeType );
+
+CREATE EDGE TYPE
+( : @LocationType )-[LocationInAreaType :LOCATION_IN_AREA]->( : @AreaType );
+
+CREATE EDGE TYPE
+( : @PostCodeType )-[PostcodeInAreaType :POSTCODE_IN_AREA]->( : @AreaType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[HasEmailType :HAS_EMAIL]->( : @EmailType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[HasPhoneType :HAS_PHONE]->( : @PhoneType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[KnowsType:KNOWS]->( : @PersonType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[KnowsLWType : KNOWS_LW | KNOWS_SN ]->( : @PersonType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[KnowsPhoneType :KNOWS_PHONE]->( : @PersonType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[FamilyRelType :FAMILY_REL {
+      rel_type String
+  }]->( : @PersonType );
+
+CREATE EDGE TYPE
+( : @CrimeType )-[InvestigatedByType :INVESTIGATED_BY]->( : @OfficerType );
+
+CREATE EDGE TYPE
+( : @ObjectType | @VehicleType )-[InvolvedInType :INVOLVED_IN]->( : @CrimeType );
+
+CREATE EDGE TYPE
+( : @PersonType )-[PartyToType :PARTY_TO]->( : @CrimeType );
+
+CREATE EDGE TYPE
+( : @CrimeType )-[OccuredAtType :OCCURRED_AT]->( : @LocationType );
+
+CREATE GRAPH TYPE POLE LOOSE {
+    AreaType,
+    CrimeType,
+    EmailType,
+    LocationType,
+    ObjectType,
+    OfficerType,
+    PersonType,
+    PhoneType,
+    PhoneCallType,
+    PostCodeType,
+    VehicleType,
+    CalledType,
+    CallerType,
+    CurrentAddressType,
+    FamilyRelType,
+    HasEmailType,
+    HasPhoneType,
+    HasPostcodeType,
+    InvestigatedByType,
+    InvolvedInType,
+    KnowsType,
+    KnowsLWType,
+    KnowsPhoneType,
+    LocationInAreaType,
+    OccuredAtType,
+    PartyToType,
+    PostcodeInAreaType
+};

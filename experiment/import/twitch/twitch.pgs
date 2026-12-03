@@ -1,0 +1,73 @@
+CREATE NODE TYPE
+( GameType : Game {
+    name String
+} );
+
+CREATE NODE TYPE
+( LanguageType : Language {
+    name String
+} );
+
+CREATE NODE TYPE
+( StreamUserType : (Stream & User) {
+    name             String,
+    followers        String,
+    url              String,
+    OPTIONAL createdAt        String, -- added optional since not all data has these props
+    OPTIONAL id               String,
+    OPTIONAL total_view_count String,
+    OPTIONAL description      String
+} );
+
+CREATE NODE TYPE
+( TeamType : Team {
+    name      String,
+    createdAt String,
+    id        String
+} );
+
+CREATE NODE TYPE
+( UserType : User {
+    name String
+} );
+
+
+CREATE EDGE TYPE
+( : @UserType
+| @StreamUserType
+)-[ChatterType :CHATTER]->( : @StreamUserType );
+
+CREATE EDGE TYPE
+( : @StreamUserType )-[HasLanguageType :HAS_LANGUAGE]->( : @LanguageType );
+
+CREATE EDGE TYPE
+( : @StreamUserType )-[HasTeamType :HAS_TEAM]->( : @TeamType );
+
+CREATE EDGE TYPE
+( : @UserType
+| @StreamUserType
+)-[ModeratorType :MODERATOR]->( : @StreamUserType );
+
+CREATE EDGE TYPE
+( : @StreamUserType )-[PlaysType :PLAYS]->( : @GameType );
+
+CREATE EDGE TYPE
+( : @UserType
+| @StreamUserType
+)-[VipType :VIP]->( : @StreamUserType );
+
+
+CREATE GRAPH TYPE TWITCH LOOSE {
+    GameType,
+    LanguageType,
+    StreamUserType,
+    TeamType,
+    UserType,
+
+    ChatterType,
+    HasLanguageType,
+    HasTeamType,
+    ModeratorType,
+    PlaysType,
+    VipType
+};

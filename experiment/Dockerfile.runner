@@ -1,0 +1,9 @@
+FROM python:3.11.18-slim
+
+WORKDIR /app
+
+RUN pip install neo4j==6.4.1
+
+COPY runner/runner.py .
+
+CMD ["python", "runner.py"]

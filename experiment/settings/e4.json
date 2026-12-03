@@ -1,0 +1,605 @@
+{
+    "experiment_repeat": 3,
+    "sample_size": 10000000,
+    "timeout_minutes": 60,
+    "p": 1.0,
+    "settings": {
+        "warmup1_exp_n016": {
+            "folder": "e4",
+            "schema": "exp_n016.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n016_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup1_exp_n032": {
+            "folder": "e4",
+            "schema": "exp_n032.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n032_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup1_exp_n064": {
+            "folder": "e4",
+            "schema": "exp_n064.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n064_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup1_exp_n128": {
+            "folder": "e4",
+            "schema": "exp_n128.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n128_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup1_exp_n006": {
+            "folder": "e4",
+            "schema": "exp_n006.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n006_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup1_cycle_n009": {
+            "folder": "e4",
+            "schema": "cycle_n009.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n009_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup1_cycle_n005": {
+            "folder": "e4",
+            "schema": "cycle_n005.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "cycle_n005_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup2_exp_n016": {
+            "folder": "e4",
+            "schema": "exp_n016.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n016_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup2_exp_n032": {
+            "folder": "e4",
+            "schema": "exp_n032.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n032_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup2_exp_n064": {
+            "folder": "e4",
+            "schema": "exp_n064.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n064_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup2_exp_n128": {
+            "folder": "e4",
+            "schema": "exp_n128.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n128_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup2_exp_n006": {
+            "folder": "e4",
+            "schema": "exp_n006.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n006_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup2_cycle_n009": {
+            "folder": "e4",
+            "schema": "cycle_n009.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n009_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup2_cycle_n005": {
+            "folder": "e4",
+            "schema": "cycle_n005.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "cycle_n005_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup3_exp_n016": {
+            "folder": "e4",
+            "schema": "exp_n016.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n016_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup3_exp_n032": {
+            "folder": "e4",
+            "schema": "exp_n032.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n032_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup3_exp_n064": {
+            "folder": "e4",
+            "schema": "exp_n064.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n064_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup3_exp_n128": {
+            "folder": "e4",
+            "schema": "exp_n128.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "exp_n128_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup3_exp_n006": {
+            "folder": "e4",
+            "schema": "exp_n006.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n006_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup3_cycle_n009": {
+            "folder": "e4",
+            "schema": "cycle_n009.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n009_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "warmup3_cycle_n005": {
+            "folder": "e4",
+            "schema": "cycle_n005.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "cycle_n005_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n002": {
+            "folder": "e4",
+            "schema": "exp_n002.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n002_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n004": {
+            "folder": "e4",
+            "schema": "exp_n004.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n004_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n006": {
+            "folder": "e4",
+            "schema": "exp_n006.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n006_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n008": {
+            "folder": "e4",
+            "schema": "exp_n008.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n008_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n010": {
+            "folder": "e4",
+            "schema": "exp_n010.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n010_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n012": {
+            "folder": "e4",
+            "schema": "exp_n012.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n012_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n014": {
+            "folder": "e4",
+            "schema": "exp_n014.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n014_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n016": {
+            "folder": "e4",
+            "schema": "exp_n016.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "exp_n016_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n002_SAT": {
+            "folder": "e4",
+            "schema": "exp_n002.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n002_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n004_SAT": {
+            "folder": "e4",
+            "schema": "exp_n004.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n004_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n006_SAT": {
+            "folder": "e4",
+            "schema": "exp_n006.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n006_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n008_SAT": {
+            "folder": "e4",
+            "schema": "exp_n008.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n008_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n010_SAT": {
+            "folder": "e4",
+            "schema": "exp_n010.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n010_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "exp_n012_SAT": {
+            "folder": "e4",
+            "schema": "exp_n012.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "exp_n012_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n005": {
+            "folder": "e4",
+            "schema": "cycle_n005.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n005_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n007": {
+            "folder": "e4",
+            "schema": "cycle_n007.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n007_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n009": {
+            "folder": "e4",
+            "schema": "cycle_n009.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n009_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n011": {
+            "folder": "e4",
+            "schema": "cycle_n011.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n011_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n013": {
+            "folder": "e4",
+            "schema": "cycle_n013.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP"
+            ],
+            "data": [
+                "cycle_n013_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n015": {
+            "folder": "e4",
+            "schema": "cycle_n015.pgs",
+            "technique": [
+                "ILP"
+            ],
+            "data": [
+                "cycle_n015_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n005_SAT": {
+            "folder": "e4",
+            "schema": "cycle_n005.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "cycle_n005_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        },
+        "cycle_n007_SAT": {
+            "folder": "e4",
+            "schema": "cycle_n007.pgs",
+            "technique": [
+                "SAT"
+            ],
+            "data": [
+                "cycle_n007_m10"
+            ],
+            "run": [
+                "timed_per_element_find_typing"
+            ]
+        }
+    }
+}

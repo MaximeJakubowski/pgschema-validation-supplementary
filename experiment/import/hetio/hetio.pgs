@@ -1,0 +1,310 @@
+CREATE NODE TYPE
+( AnatomyType :(Anatomy & HetionetNode) {
+  uid String,
+  name String,
+  mesh_id String,
+  license String,
+  source String,
+  url String,
+  OPTIONAL bto_id String
+} );
+
+CREATE NODE TYPE
+( BioProcessType :("Biological Process" & HetionetNode) {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String
+} );
+
+CREATE NODE TYPE
+( CellComponentType :("Cellular Component" & HetionetNode) {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String
+} );
+
+CREATE NODE TYPE
+( CompoundType :(Compound & HetionetNode) {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String,
+  inchikey String,
+  inchi String
+} );
+
+CREATE NODE TYPE
+( DiseaseType :(Disease & HetionetNode) {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String
+} );
+
+CREATE NODE TYPE
+( GeneType :(Gene & HetionetNode) {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String,
+  OPTIONAL chromosome String,
+  description String
+} );
+
+CREATE NODE TYPE
+( MolFunctionType :(HetionetNode & "Molecular Function") {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String
+} );
+
+CREATE NODE TYPE
+( PathwayType :(HetionetNode & Pathway) {
+  uid String,
+  name String,
+  license String,
+  source String,
+  OPTIONAL url String
+} );
+
+CREATE NODE TYPE
+( PharmClassType :(HetionetNode & "Pharmacologic Class") {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String,
+  class_type String
+} );
+
+CREATE NODE TYPE
+( SideEffectType :(HetionetNode & "Side Effect") {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String
+} );
+
+CREATE NODE TYPE
+( SymptomType :(HetionetNode & Symptom) {
+  uid String,
+  name String,
+  license String,
+  source String,
+  url String
+} );
+
+CREATE EDGE TYPE
+( :( @DiseaseType & HetionetNode))
+- [ associatesType :associates {
+    OPTIONAL license String,
+    unbiased Boolean,
+    sources LIST<String>
+  } ]
+-> ( :(@GeneType & HetionetNode));
+
+CREATE EDGE TYPE
+( :(@CompoundType & HetionetNode))
+- [ bindsType :binds {
+    OPTIONAL license String,
+    OPTIONAL urls LIST<String>,
+    OPTIONAL pubmed_ids LIST<String>,
+    unbiased Boolean,
+    sources LIST<String>,
+    OPTIONAL affinity_nM FLOAT,
+    OPTIONAL actions LIST<String>
+  } ]
+-> ( :(@GeneType & HetionetNode));
+
+
+CREATE EDGE TYPE
+( :(@CompoundType & HetionetNode))
+- [ causesType :causes {
+    license String,
+    source String,
+    url String,
+    unbiased Boolean
+  } ]
+-> ( :(HetionetNode & @SideEffectType) );
+
+
+CREATE EDGE TYPE
+( :(@GeneType & HetionetNode))
+- [ covariesType :covaries {
+    source String,
+    unbiased Boolean
+  } ]
+-> ( :(@GeneType & HetionetNode));
+
+
+CREATE EDGE TYPE
+( :( @AnatomyType & HetionetNode )
+    | ( @CompoundType & HetionetNode )
+    | ( @DiseaseType & HetionetNode )
+)
+- [ downregulatesType :downregulates {
+    OPTIONAL license String,
+    source String,
+    OPTIONAL method String,
+    OPTIONAL z_score FLOAT,
+    unbiased Boolean,
+    OPTIONAL log2_fold_change FLOAT
+  } ]
+-> ( :(@GeneType & HetionetNode));
+
+CREATE EDGE TYPE
+( :( @AnatomyType & HetionetNode) )
+- [ expressesType :expresses {
+    OPTIONAL license String,
+    unbiased Boolean,
+    sources LIST<String>
+  } ]
+-> ( :(@GeneType & HetionetNode));
+
+CREATE EDGE TYPE
+( :(HetionetNode & @PharmClassType) )
+- [ includesType :includes {
+    license String,
+    source String,
+    unbiased Boolean
+  } ]
+-> ( :(@CompoundType & HetionetNode) );
+
+
+CREATE EDGE TYPE
+( :(@GeneType & HetionetNode) )
+- [ interactsType :interacts {
+    unbiased Boolean,
+    sources LIST<String>
+  } ]
+-> ( :(@GeneType & HetionetNode) );
+
+CREATE EDGE TYPE
+( :(@DiseaseType & HetionetNode) )
+- [ localizesType :localizes {
+    license String,
+    source String,
+    unbiased Boolean
+  } ]
+-> ( :(@AnatomyType & HetionetNode) );
+
+CREATE EDGE TYPE
+( :(@CompoundType & HetionetNode) )
+- [ palliatesType :palliates {
+    license String,
+    source String,
+    unbiased Boolean
+  } ]
+-> ( :(@DiseaseType & HetionetNode) );
+
+CREATE EDGE TYPE
+( : @GeneType & HetionetNode )
+- [ participatesType :participates {
+    license String,
+    source String,
+    OPTIONAL url String,
+    unbiased Boolean
+  } ]
+-> ( :( @BioProcessType & HetionetNode )
+      | ( HetionetNode & @PathwayType )
+      | ( HetionetNode & @MolFunctionType )
+      | ( @CellComponentType & HetionetNode )
+   );
+
+CREATE EDGE TYPE
+( :(@DiseaseType & HetionetNode) )
+- [ presentsType :presents {
+    license String,
+    source String,
+    unbiased Boolean
+  } ]
+-> ( :(HetionetNode & @SymptomType) );
+
+CREATE EDGE TYPE
+( :(@GeneType & HetionetNode) )
+- [ regulatesType :regulates {
+    source String,
+    method String,
+    unbiased Boolean,
+    subtypes LIST<String>
+  } ]
+-> ( :(@GeneType & HetionetNode) );
+
+CREATE EDGE TYPE
+( :( @CompoundType & HetionetNode )
+    | ( @DiseaseType & HetionetNode )
+)
+- [ resemblesType :resembles {
+    license String,
+    source String,
+    unbiased Boolean,
+    OPTIONAL similarity FLOAT
+  } ]
+-> ( :( @CompoundType & HetionetNode )
+      | ( @DiseaseType & HetionetNode )
+   );
+
+CREATE EDGE TYPE
+( :(@CompoundType & HetionetNode) )
+- [ treatsType :treats {
+    license String,
+    source String,
+    unbiased Boolean
+  } ]
+-> ( :( @DiseaseType & HetionetNode ) );
+
+CREATE EDGE TYPE
+( :( @AnatomyType & HetionetNode )
+    | ( @CompoundType & HetionetNode )
+    | ( @DiseaseType & HetionetNode )
+)
+- [ upregulatesType :upregulates {
+    OPTIONAL license String,
+    source String,
+    OPTIONAL method String,
+    OPTIONAL z_score FLOAT,
+    unbiased Boolean,
+    OPTIONAL log2_fold_change FLOAT
+  } ]
+-> ( :(@GeneType & HetionetNode) );
+
+
+CREATE GRAPH TYPE HETIO LOOSE {
+  AnatomyType,
+  BioProcessType,
+  CellComponentType,
+  CompoundType,
+  DiseaseType,
+  GeneType,
+  MolFunctionType,
+  PathwayType,
+  PharmClassType,
+  SideEffectType,
+  SymptomType,
+  associatesType,
+  bindsType,
+  causesType,
+  covariesType,
+  downregulatesType,
+  expressesType,
+  includesType,
+  interactsType,
+  localizesType,
+  palliatesType,
+  participatesType,
+  presentsType,
+  regulatesType,
+  resemblesType,
+  treatsType,
+  upregulatesType
+};

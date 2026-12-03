@@ -1,0 +1,9 @@
+# Datasets, generated inputs and outputs (datasets and results are published separately)
+experiment/import/*/*.graphml
+experiment/import/e4/
+experiment/import/experiment_settings.json
+experiment/results/
+output/
+plugin_source/target/
+__pycache__/
+.DS_Store

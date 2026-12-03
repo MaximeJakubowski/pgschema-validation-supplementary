@@ -1,0 +1,79 @@
+CREATE GRAPH TYPE LdbcSnbGraphType STRICT {
+
+    (PlaceType: Place {
+        name STRING,
+        OPTIONAL id STRING,
+        OPTIONAL uri STRING
+    }),
+
+    (CityType: @PlaceType & City OPEN { }),
+    (CountryType: @PlaceType & Country OPEN { }),
+    (ContinentType: @PlaceType & Continent OPEN { }),
+
+    (ForumType: Forum {
+        id STRING,
+        title STRING,
+        creationDate STRING,
+        OPTIONAL uri STRING
+    }),
+
+    (PersonType: Person {
+        firstName STRING,
+        lastName STRING,
+        gender STRING,
+        birthday STRING,
+        email STRING,
+        speaks STRING,
+        browserUsed STRING,
+        locationIP STRING,
+        id STRING,
+        creationDate STRING,
+        OPTIONAL uri STRING
+    }),
+
+    (OrganisationType: Organisation {
+        name STRING,
+        id STRING,
+        OPTIONAL uri STRING
+    }),
+    (CompanyType: @OrganisationType & Company { }),
+    (UniversityType: @OrganisationType & University { }),
+
+    (PostType: Post {
+        browserUsed STRING,
+        locationIP STRING,
+        id STRING,
+        creationDate STRING,
+        OPTIONAL uri STRING,
+        OPTIONAL content STRING,
+        OPTIONAL length STRING,
+        OPTIONAL language STRING,
+        OPTIONAL imageFile STRING
+    }),
+
+    (CommentType: Comment {
+        length STRING,
+        browserUsed STRING,
+        locationIP STRING,
+        id STRING,
+        creationDate STRING,
+        content STRING,
+        OPTIONAL uri STRING
+    }),
+
+    (: @CityType)-[PartOfCityCountryType: isPartOf]->(: @CountryType),
+    (: @CountryType)-[PartOfCountryContinentType: isPartOf]->(:@ContinentType),
+
+    (: @PostType | @CommentType )-[LocatedPlaceType: isLocatedIn]->(: @CountryType ),
+    (: @PersonType)-[LocatedPersonCity: isLocatedIn]->(: @CityType),
+    (: @CompanyType)-[LocatedCompanyCountry: isLocatedIn]->(: @CountryType),
+    (: @UniversityType)-[LocatedCUniCity: isLocatedIn]->(: @CityType),
+
+    (: @ForumType)-[ContainerOfType: containerOf]->(: @PostType),
+    (: @ForumType)-[HasModeratorType: hasModerator]->(: @PersonType),
+
+    (: @PostType | @CommentType )-[HasCreatorType: hasCreator]->(: @PersonType),
+
+    (: @CommentType)-[ReplyOfType: replyOf]->(: @CommentType | @PostType)
+    
+    }

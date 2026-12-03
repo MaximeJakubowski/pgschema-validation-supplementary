@@ -1,0 +1,305 @@
+CREATE NODE TYPE
+( AddressType : Address {
+  node_id String,
+  sourceID String,
+  OPTIONAL name String,
+  OPTIONAL status String,
+  OPTIONAL address String,
+  OPTIONAL valid_until String,
+  OPTIONAL icij_id String,
+  OPTIONAL note String,
+  OPTIONAL countries String,
+  OPTIONAL country_codes String,
+  OPTIONAL original_address String,
+  OPTIONAL addressID String,
+  OPTIONAL country String,
+  OPTIONAL country_code String,
+  OPTIONAL lastEditTimestamp String
+} );
+
+CREATE NODE TYPE
+( EntityType : Entity {
+  node_id String,
+  sourceID String,
+  OPTIONAL internal_id String,
+  OPTIONAL name String,
+  OPTIONAL original_name String,
+  OPTIONAL jurisdiction String,
+  OPTIONAL jurisdiction_description String,
+  OPTIONAL incorporation_date String,
+  OPTIONAL inactivation_date String,
+  OPTIONAL struck_off_date String,
+  OPTIONAL status String,
+  OPTIONAL service_provider String,
+  OPTIONAL address String,
+  OPTIONAL ibcRUC String,
+  OPTIONAL valid_until String,
+  OPTIONAL former_name String,
+  OPTIONAL note String,
+  OPTIONAL dorm_date String,
+  OPTIONAL company_type String,
+  OPTIONAL tax_stat_description String,
+  OPTIONAL countries String,
+  OPTIONAL country_codes String,
+  OPTIONAL company_number String,
+  OPTIONAL type String,
+  OPTIONAL registration_date String,
+  OPTIONAL closed_date String,
+  OPTIONAL comments String,
+  lastEditTimestamp String,
+  OPTIONAL entity_number String
+} );
+
+CREATE NODE TYPE
+( IntermediaryType : Intermediary {
+  node_id String,
+  sourceID String,
+  OPTIONAL internal_id String,
+  OPTIONAL name String,
+  OPTIONAL status String,
+  OPTIONAL address String,
+  valid_until String,
+  OPTIONAL note String,
+  OPTIONAL countries String,
+  OPTIONAL country_codes String,
+  OPTIONAL registered_office String,
+  lastEditTimestamp String
+} );
+
+CREATE NODE TYPE
+( IntermediaryOfficerType : Intermediary & Officer {
+  node_id String,
+  sourceID String,
+  name String,
+  valid_until String,
+  countries String,
+  country_codes String,
+  lastEditTimestamp String
+} );
+
+CREATE NODE TYPE
+( OfficerType : Officer {
+  node_id String,
+  sourceID String,
+  OPTIONAL name String,
+  OPTIONAL status String,
+  OPTIONAL address String,
+  OPTIONAL valid_until String,
+  OPTIONAL icij_id String,
+  OPTIONAL note String,
+  OPTIONAL end_date String,
+  OPTIONAL countries String,
+  OPTIONAL country_codes String,
+  lastEditTimestamp String
+} );
+
+CREATE NODE TYPE
+( OtherType : Other {
+  node_id String,
+  sourceID String,
+  name String,
+  OPTIONAL jurisdiction String,
+  OPTIONAL jurisdiction_description String,
+  OPTIONAL incorporation_date String,
+  OPTIONAL struck_off_date String,
+  valid_until String,
+  OPTIONAL note String,
+  OPTIONAL countries String,
+  OPTIONAL country_codes String,
+  OPTIONAL closed_date String,
+  OPTIONAL type String,
+  lastEditTimestamp String
+} );
+
+
+CREATE EDGE TYPE
+(  : @OtherType | @OfficerType | @IntermediaryType )
+- [ ConnectedToType :connected_to {
+    sourceID String,
+    valid_until String,
+    link String
+  } ]
+-> ( : @EntityType );
+
+CREATE EDGE TYPE
+( : @IntermediaryType | ( @IntermediaryType & @OfficerType ) )
+- [ IntermediaryOfType :intermediary_of {
+    OPTIONAL sourceID String,
+    OPTIONAL valid_until String,
+    link String,
+    OPTIONAL start_date String,
+    OPTIONAL end_date String,
+    OPTIONAL lastEditTimestamp String
+  } ]
+-> ( : @EntityType );
+
+CREATE EDGE TYPE
+( : @OfficerType
+  | ( @IntermediaryType & @OfficerType )
+  | @EntityType
+  | @IntermediaryType
+)
+- [ OfficerOfType :officer_of {
+    OPTIONAL sourceID String,
+    OPTIONAL status String,
+    OPTIONAL valid_until String,
+    OPTIONAL link String,
+    OPTIONAL start_date String,
+    OPTIONAL end_date String,
+    OPTIONAL lastEditTimestamp String
+  } ]
+-> ( : @EntityType
+      | @IntermediaryType
+      | @OfficerType
+      | @OtherType
+   );
+
+
+CREATE EDGE TYPE
+( : @OfficerType )
+- [ ProbablySameOfficerAsType :probably_same_officer_as {
+    sourceID String,
+    valid_until String,
+    link String
+  } ]
+-> ( : @OfficerType );
+
+CREATE EDGE TYPE
+( : @EntityType
+  | @OfficerType
+  | ( @IntermediaryType & @OfficerType )
+  | @IntermediaryType
+  | @OtherType
+)
+- [ RegisteredAddressType :registered_address {
+    OPTIONAL sourceID String,
+    OPTIONAL valid_until String,
+    OPTIONAL link String,
+    OPTIONAL lastEditTimestamp String
+  } ]
+-> ( : @AddressType | @EntityType );
+
+CREATE EDGE TYPE
+( : @AddressType )
+- [ SameAddressAsType :same_address_as {
+    sourceID String,
+    valid_until String,
+    link String
+  } ]
+-> ( : @AddressType );
+
+CREATE EDGE TYPE
+( : @EntityType | @AddressType | @IntermediaryType )
+- [ SameAsType :same_as {
+    link String
+  } ]
+-> ( : @EntityType | @AddressType | @OfficerType );
+
+CREATE EDGE TYPE
+( : @EntityType )
+- [ SameCompanyAsType :same_company_as {
+    sourceID String,
+    valid_until String,
+    link String
+  } ]
+-> ( : @EntityType );
+
+CREATE EDGE TYPE
+( : @OfficerType )
+- [ SameIdAsType :same_id_as {
+    sourceID String,
+    valid_until String,
+    link String
+  } ]
+-> ( : @OfficerType );
+
+
+CREATE EDGE TYPE
+( : @IntermediaryType )
+- [ SameIntermediaryAsType :same_intermediary_as {
+    sourceID String,
+    valid_until String,
+    link String
+  } ]
+-> ( : @IntermediaryType );
+
+CREATE EDGE TYPE
+( : @IntermediaryType
+  | @OfficerType
+  | @EntityType
+  | @OtherType
+)
+- [ SameNameAsType :same_name_as {
+    OPTIONAL sourceID String,
+    OPTIONAL valid_until String,
+    link String,
+    OPTIONAL lastEditTimestamp String
+  } ]
+-> ( : @IntermediaryType
+      | @OfficerType
+      | ( @IntermediaryType & @OfficerType )
+      | @EntityType
+      | @OtherType
+   );
+
+CREATE EDGE TYPE
+( : @IntermediaryType
+  | @OfficerType
+  | ( @IntermediaryType & @OfficerType )
+)
+- [ SimilarType :similar {
+    link String
+  } ]
+-> ( : @IntermediaryType
+      | @OfficerType
+      | ( @IntermediaryType & @OfficerType )
+   );
+
+CREATE EDGE TYPE
+( : @EntityType )
+- [ SimilarCompanyAsType :similar_company_as {
+    sourceID String,
+    valid_until String,
+    link String
+  } ]
+-> ( : @EntityType );
+
+CREATE EDGE TYPE
+( : @OfficerType
+  | ( @IntermediaryType & @OfficerType )
+  | @OtherType
+)
+- [ UnderlyingType :underlying {
+    OPTIONAL sourceID String,
+    OPTIONAL valid_until String,
+    link String,
+    OPTIONAL lastEditTimestamp String
+  } ]
+-> ( : @OfficerType
+      | ( @IntermediaryType & @OfficerType )
+      | @EntityType
+   );
+
+
+CREATE GRAPH TYPE ICIJ LOOSE {
+  AddressType,
+  EntityType,
+  IntermediaryType,
+  IntermediaryOfficerType,
+  OfficerType,
+  OtherType,
+  ConnectedToType,
+  IntermediaryOfType,
+  OfficerOfType,
+  ProbablySameOfficerAsType,
+  RegisteredAddressType,
+  SameAddressAsType,
+  SameAsType,
+  SameCompanyAsType,
+  SameIdAsType,
+  SameIntermediaryAsType,
+  SameNameAsType,
+  SimilarType,
+  SimilarCompanyAsType,
+  UnderlyingType
+};

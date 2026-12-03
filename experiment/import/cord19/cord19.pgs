@@ -1,0 +1,196 @@
+CREATE NODE TYPE
+( AbstractCollectionType :AbstractCollection {
+  absCollId String
+} );
+
+CREATE NODE TYPE
+( AbstractType :Abstract {
+  abstractId String,
+  text String
+} );
+
+CREATE NODE TYPE
+( AffiliationType :Affiliation {
+  OPTIONAL laboratory String,
+  OPTIONAL institution String,
+  affId String
+} );
+
+CREATE NODE TYPE
+( AuthorCollectionType :AuthorCollection {
+  acId String
+} );
+
+CREATE NODE TYPE
+( AuthorType :Author {
+  authorId String,
+  OPTIONAL first String,
+  OPTIONAL middle String,
+  OPTIONAL last String,
+  OPTIONAL email String,
+  OPTIONAL suffix String
+} );
+
+CREATE NODE TYPE
+( BodyTextCollectionType :BodyTextCollection {
+  bodyCollId String
+} );
+
+CREATE NODE TYPE
+( BodyTextType :BodyText {
+  OPTIONAL text String,
+  bodyId String,
+  OPTIONAL section String
+} );
+
+CREATE NODE TYPE
+( CitationType :Citation {
+  OPTIONAL text String,
+  citId String
+} );
+
+CREATE NODE TYPE
+( JournalType :Journal {
+  name String,
+  journalId String
+} );
+
+CREATE NODE TYPE
+( LicenseType :License {
+  name String,
+  licenseId String
+} );
+
+CREATE NODE TYPE
+( LocationType :Location {
+  locId String,
+  OPTIONAL region String,
+  OPTIONAL country String,
+  OPTIONAL postcode String,
+  OPTIONAL settlement String
+} );
+
+CREATE NODE TYPE
+( PaperIDType :PaperID {
+  paperRefId String,
+  type String,
+  value String
+} );
+
+CREATE NODE TYPE
+( PaperType :Paper {
+  OPTIONAL title String,
+  paperId String,
+  cord_uid String,
+  OPTIONAL doi String,
+  OPTIONAL pmcid String,
+  OPTIONAL pubmed_id String,
+  OPTIONAL publish_time String,
+  OPTIONAL journal String,
+  source_x String,
+  OPTIONAL url String
+} );
+
+CREATE NODE TYPE
+( ReferenceCollectionType :ReferenceCollection {
+  refCollId String
+} );
+
+CREATE NODE TYPE
+( ReferenceType :Reference {
+  refId String,
+  OPTIONAL name String,
+  OPTIONAL title String,
+  OPTIONAL year String,
+  OPTIONAL venue String
+} );
+
+CREATE NODE TYPE
+( SourceType :Source {
+  name String,
+  sourceId String
+} );
+
+
+CREATE EDGE TYPE
+( : @AbstractCollectionType ) - [ ABSTRACTCOLLECTION_HAS_ABSTRACT_TYPE : ABSTRACTCOLLECTION_HAS_ABSTRACT ] -> ( : @AbstractType );
+
+CREATE EDGE TYPE
+( : @AbstractType ) - [ ABSTRACT_HAS_CITATION_TYPE : ABSTRACT_HAS_CITATION ] -> ( : @CitationType );
+
+CREATE EDGE TYPE
+( : @AffiliationType ) - [ AFFILIATION_HAS_LOCATION_TYPE : AFFILIATION_HAS_LOCATION ] -> ( : @LocationType );
+
+CREATE EDGE TYPE
+( : @AuthorCollectionType ) - [ AUTHORCOLLECTION_HAS_AUTHOR_TYPE : AUTHORCOLLECTION_HAS_AUTHOR ] -> ( : @AuthorType );
+
+CREATE EDGE TYPE
+( : @AuthorType ) - [ AUTHOR_HAS_AFFILIATION_TYPE : AUTHOR_HAS_AFFILIATION ] -> ( : @AffiliationType );
+
+CREATE EDGE TYPE
+( : @BodyTextCollectionType ) - [ BODYTEXTCOLLECTION_HAS_BODYTEXT_TYPE : BODYTEXTCOLLECTION_HAS_BODYTEXT ] -> ( : @BodyTextType );
+
+CREATE EDGE TYPE
+( : @BodyTextType ) - [ BODYTEXT_HAS_CITATION_TYPE : BODYTEXT_HAS_CITATION ] -> ( : @CitationType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_ABSTRACTCOLLECTION_TYPE : PAPER_HAS_ABSTRACTCOLLECTION ] -> ( : @AbstractCollectionType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_AUTHORCOLLECTION_TYPE : PAPER_HAS_AUTHORCOLLECTION ] -> ( : @AuthorCollectionType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_BODYTEXTCOLLECTION_TYPE : PAPER_HAS_BODYTEXTCOLLECTION ] -> ( : @BodyTextCollectionType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_JOURNAL_TYPE : PAPER_HAS_JOURNAL ] -> ( : @JournalType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_LICENSE_TYPE : PAPER_HAS_LICENSE ] -> ( : @LicenseType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_PAPERID_TYPE : PAPER_HAS_PAPERID ] -> ( : @PaperIDType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_REFERENCECOLLECTION_TYPE : PAPER_HAS_REFERENCECOLLECTION ] -> ( : @ReferenceCollectionType );
+
+CREATE EDGE TYPE
+( : @PaperType ) - [ PAPER_HAS_SOURCE_TYPE : PAPER_HAS_SOURCE ] -> ( : @SourceType );
+
+CREATE EDGE TYPE
+( : @ReferenceCollectionType ) - [ REFERENCECOLLECTION_HAS_REFERENCE_TYPE : REFERENCECOLLECTION_HAS_REFERENCE ] -> ( : @ReferenceType );
+
+CREATE GRAPH TYPE CORD19 LOOSE {
+  AbstractCollectionType,
+  AbstractType,
+  AffiliationType,
+  AuthorCollectionType,
+  AuthorType,
+  BodyTextCollectionType,
+  BodyTextType,
+  CitationType,
+  JournalType,
+  LicenseType,
+  LocationType,
+  PaperIDType,
+  PaperType,
+  ReferenceCollectionType,
+  ReferenceType,
+  SourceType,
+  ABSTRACTCOLLECTION_HAS_ABSTRACT_TYPE,
+  ABSTRACT_HAS_CITATION_TYPE,
+  AFFILIATION_HAS_LOCATION_TYPE,
+  AUTHORCOLLECTION_HAS_AUTHOR_TYPE,
+  AUTHOR_HAS_AFFILIATION_TYPE,
+  BODYTEXTCOLLECTION_HAS_BODYTEXT_TYPE,
+  BODYTEXT_HAS_CITATION_TYPE,
+  PAPER_HAS_ABSTRACTCOLLECTIO_TYPE,
+  PAPER_HAS_AUTHORCOLLECTION_TYPE,
+  PAPER_HAS_BODYTEXTCOLLECTION_TYPE,
+  PAPER_HAS_JOURNAL_TYPE,
+  PAPER_HAS_LICENSE_TYPE,
+  PAPER_HAS_PAPERID_TYPE,
+  PAPER_HAS_REFERENCECOLLECTION_TYPE,
+  PAPER_HAS_SOURCE_TYPE,
+  REFERENCECOLLECTION_HAS_REFERENCE_TYPE
+};

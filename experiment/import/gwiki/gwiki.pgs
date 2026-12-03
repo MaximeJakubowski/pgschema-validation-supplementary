@@ -1,0 +1,335 @@
+CREATE GRAPH TYPE GeneWikiGraphType STRICT {
+
+(empty_iri_type { iri STRING }),
+
+(wikidata_entity_type OPEN {
+	OPTIONAL rdfs__label STRING,
+	OPTIONAL schema1__version STRING,
+	OPTIONAL schema1__dateModified STRING, 
+	OPTIONAL skos__altLabel STRING,
+	OPEN
+}),
+
+-- generic Wikidata statement: every edge label occurring in the data, between any two entities
+-- (most edge targets are entities without a class label, so the specific edge types below cannot type them)
+(: @wikidata_entity_type)
+-[wikidata_statement_edgetype: 
+	  wdt__P10 | wdt__P17 | wdt__P18 | wdt__P21 | wdt__P39 | wdt__P40 | wdt__P50 | wdt__P51
+	| wdt__P61 | wdt__P101 | wdt__P105 | wdt__P117 | wdt__P127 | wdt__P128 | wdt__P129 | wdt__P131
+	| wdt__P138 | wdt__P141 | wdt__P144 | wdt__P155 | wdt__P156 | wdt__P166 | wdt__P170 | wdt__P171
+	| wdt__P176 | wdt__P180 | wdt__P181 | wdt__P183 | wdt__P186 | wdt__P189 | wdt__P195 | wdt__P200
+	| wdt__P225 | wdt__P242 | wdt__P248 | wdt__P276 | wdt__P279 | wdt__P282 | wdt__P360 | wdt__P361
+	| wdt__P366 | wdt__P369 | wdt__P407 | wdt__P408 | wdt__P425 | wdt__P427 | wdt__P443 | wdt__P460
+	| wdt__P461 | wdt__P462 | wdt__P495 | wdt__P523 | wdt__P527 | wdt__P566 | wdt__P618 | wdt__P629
+	| wdt__P636 | wdt__P641 | wdt__P680 | wdt__P681 | wdt__P682 | wdt__P684 | wdt__P688 | wdt__P689
+	| wdt__P692 | wdt__P694 | wdt__P702 | wdt__P703 | wdt__P706 | wdt__P734 | wdt__P740 | wdt__P769
+	| wdt__P780 | wdt__P783 | wdt__P784 | wdt__P785 | wdt__P786 | wdt__P787 | wdt__P788 | wdt__P789
+	| wdt__P793 | wdt__P807 | wdt__P828 | wdt__P830 | wdt__P854 | wdt__P856 | wdt__P910 | wdt__P912
+	| wdt__P921 | wdt__P923 | wdt__P924 | wdt__P927 | wdt__P944 | wdt__P948 | wdt__P973 | wdt__P989
+	| wdt__P996 | wdt__P1034 | wdt__P1050 | wdt__P1056 | wdt__P1057 | wdt__P1060 | wdt__P1071 | wdt__P1151
+	| wdt__P1199 | wdt__P1268 | wdt__P1269 | wdt__P1299 | wdt__P1325 | wdt__P1343 | wdt__P1348 | wdt__P1349
+	| wdt__P1365 | wdt__P1366 | wdt__P1382 | wdt__P1403 | wdt__P1412 | wdt__P1420 | wdt__P1421 | wdt__P1424
+	| wdt__P1433 | wdt__P1435 | wdt__P1441 | wdt__P1479 | wdt__P1482 | wdt__P1531 | wdt__P1535 | wdt__P1536
+	| wdt__P1537 | wdt__P1542 | wdt__P1552 | wdt__P1582 | wdt__P1605 | wdt__P1606 | wdt__P1672 | wdt__P1687
+	| wdt__P1703 | wdt__P1704 | wdt__P1709 | wdt__P1754 | wdt__P1801 | wdt__P1889 | wdt__P1910 | wdt__P1911
+	| wdt__P1912 | wdt__P1914 | wdt__P1915 | wdt__P1916 | wdt__P1917 | wdt__P1918 | wdt__P1924 | wdt__P1991
+	| wdt__P1995 | wdt__P2079 | wdt__P2175 | wdt__P2176 | wdt__P2238 | wdt__P2283 | wdt__P2293 | wdt__P2341
+	| wdt__P2348 | wdt__P2354 | wdt__P2414 | wdt__P2548 | wdt__P2578 | wdt__P2579 | wdt__P2596 | wdt__P2597
+	| wdt__P2670 | wdt__P2699 | wdt__P2713 | wdt__P2716 | wdt__P2737 | wdt__P2738 | wdt__P2743 | wdt__P2789
+	| wdt__P2827 | wdt__P2839 | wdt__P2849 | wdt__P2860 | wdt__P2868 | wdt__P2888 | wdt__P2910 | wdt__P2959
+	| wdt__P2974 | wdt__P2975 | wdt__P3018 | wdt__P3094 | wdt__P3113 | wdt__P3259 | wdt__P3335 | wdt__P3342
+	| wdt__P3354 | wdt__P3355 | wdt__P3356 | wdt__P3358 | wdt__P3359 | wdt__P3364 | wdt__P3403 | wdt__P3433
+	| wdt__P3451 | wdt__P3489 | wdt__P3493 | wdt__P3512 | wdt__P3648 | wdt__P3739 | wdt__P3741 | wdt__P3780
+	| wdt__P3781 | wdt__P3938 | wdt__P4000 | wdt__P4044 | wdt__P4330 | wdt__P4628 | wdt__P4656 | wdt__P4733
+	| wdt__P4765 | wdt__P4843 | wdt__P4844 | wdt__P4896 | wdt__P4945 | wdt__P4969 | wdt__P5008 | wdt__P5125
+	| wdt__P5136 | wdt__P5252 | wdt__P5304 | wdt__P5323 | wdt__P5555 | wdt__P5572 | wdt__P5588 | wdt__P5642
+	| wdt__P5816 | wdt__P5841 | wdt__P5869 | wdt__P5872 | wdt__P6104 | wdt__P6153 | wdt__P6254 | wdt__P6363
+	| wdt__P6477 | wdt__P6530 | wdt__P6532 | wdt__P6541 | wdt__P6800 | wdt__P6802 | wdt__P7047 | wdt__P7253
+	| wdt__P7582 | wdt__P7603 | wdt__P7725 | wdt__P7862 | wdt__P8006 | wdt__P8026 | wdt__P8058 | wdt__P8193
+	| wdt__P8224 | wdt__P8339 | wdt__P8403 | wdt__P8512 | wdt__P8592 | wdt__P8972 | wdt__P8989 | wdt__P9214
+	| wdt__P9519 | wdt__P9566 | wdt__P9714 | wdt__P9888 | wdt__P9908 | wdt__P10176 | wdt__P10228 | wdt__P10253
+	| wdt__P10594 | wdt__P10906 | wdt__P11101 | wdt__P11220 | wdt__P11231 | wdt__P11738 | wdt__P11801 | wdt__P12081
+	| wdt__P12105 | wdt__P12180 | wdt__P12270 | wdt__P12273 | wdt__P12763 | wdt__P12764 | wdt__P12765 | wdt__P12766
+	| wdt__P12913 | wdt__P13162 | wdt__P13177 | wdt__P13318 | wdt__P13478 | wdtn__P227 | wdtn__P244 | wdtn__P268
+	| wdtn__P269 | wdtn__P349 | wdtn__P351 | wdtn__P352 | wdtn__P356 | wdtn__P486 | wdtn__P508 | wdtn__P592
+	| wdtn__P594 | wdtn__P637 | wdtn__P638 | wdtn__P661 | wdtn__P662 | wdtn__P665 | wdtn__P672 | wdtn__P683
+	| wdtn__P685 | wdtn__P699 | wdtn__P704 | wdtn__P850 | wdtn__P906 | wdtn__P920 | wdtn__P950 | wdtn__P961
+	| wdtn__P1014 | wdtn__P1149 | wdtn__P1256 | wdtn__P1422 | wdtn__P1554 | wdtn__P1617 | wdtn__P1992 | wdtn__P2004
+	| wdtn__P2115 | wdtn__P2153 | wdtn__P2163 | wdtn__P2347 | wdtn__P2410 | wdtn__P2581 | wdtn__P2671 | wdtn__P3031
+	| wdtn__P3186 | wdtn__P3201 | wdtn__P3911 | wdtn__P3916 | wdtn__P4212 | wdtn__P4311 | wdtn__P4527 | wdtn__P4637
+	| wdtn__P4644 | wdtn__P4732 | wdtn__P5037 | wdtn__P5055 | wdtn__P5063 | wdtn__P5160 | wdtn__P5270 | wdtn__P5417
+	| wdtn__P5437 | wdtn__P5587 | wdtn__P5748 | wdtn__P5806 | wdtn__P5922 | wdtn__P6177 | wdtn__P6293 | wdtn__P6366
+	| wdtn__P6680 | wdtn__P6694 | wdtn__P6821 | wdtn__P7033 | wdtn__P7647 | wdtn__P7704 | wdtn__P7844 | wdtn__P7963
+	| wdtn__P8061 | wdtn__P8168 | wdtn__P8370 | wdtn__P8408 | wdtn__P8519 | wdtn__P8529 | wdtn__P8647 | wdtn__P8814
+	| wdtn__P9106 | wdtn__P10077 | wdtn__P10690 | wdtn__P11473
+	{ iri STRING }]->
+(: @wikidata_entity_type),
+
+(active_site_type: @wikidata_entity_type & wd__Q423026 OPEN {
+	OPTIONAL wdt__P2926 STRING,
+	OPEN
+	}),
+	
+(: @active_site_type)
+-[active_site_edgetype: wdt__P361 { iri STRING }]->
+(: @protein_family_type),
+
+(anatomical_structure_type: @wikidata_entity_type & wd__Q4936952 OPEN { 
+	OPTIONAL wdt__P6366 STRING,
+	OPTIONAL wdt__P646 STRING,
+	OPTIONAL wdt__P2671 STRING,
+	OPEN
+	} ),
+
+(: @anatomical_structure_type)
+-[anatomical_structure_edgetype: wdt__P361 | wdt__P527 { iri STRING }]->
+(: @anatomical_structure_type),
+
+(binding_site_type: @wikidata_entity_type & wd__Q616005 OPEN { OPEN } ),
+
+(: @binding_site_type)
+-[binding_site_edgetype: wdt__P361 | wdt__P527 { iri STRING }]->
+(: @protein_family_type),
+
+(biological_pathway_type: @wikidata_entity_type & wd__Q4915012 OPEN { OPEN } ),
+
+(: @biological_pathway_type)
+-[biological_pathway_wdt__P527_edgetype: wdt__P527 { iri STRING }]->
+(: @biological_pathway_type | @gene_type |  @medication_type | @chemical_compound_type),
+
+(: @biological_pathway_type)
+-[biological_pathway_wdt__P361_edgetype: wdt__P361 { iri STRING }]->
+(: @biological_pathway_type | @gene_type | @medication_type | @chemical_compound_type),
+
+(: @biological_pathway_type)
+-[biological_pathway_wdt__P703_edgetype: wdt__P703 { iri STRING }]->
+(: @taxon_type),
+
+(: @biological_pathway_type)
+-[biological_pathway_wdt__P1050_edgetype: wdt__P1050 { iri STRING }]->
+(: @disease_type),
+
+(biological_process_type: @wikidata_entity_type & wd__Q2996394 OPEN { OPEN } ),
+
+(: @biological_process_type)
+-[biological_process_wdt__P279_edgetype: wdt__P279 { iri STRING }]->
+(: @biological_process_type),
+
+(: @biological_process_type)
+-[biological_process_wdt__P361_wdt__P527_edgetype: wdt__P361 | wdt__P527 { iri STRING }]->
+(: @biological_process_type | @medication_type | @chemical_compound_type),
+
+(: @biological_process_type)
+-[biological_process_wdt__P128_edgetype: wdt__P128 { iri STRING }]->
+(: @biological_process_type | @molecular_function_type),
+
+(cellular_component_type: @wikidata_entity_type & wd__Q5058355 OPEN { OPEN } ),
+
+(: @cellular_component_type)
+-[cellular_component_edgetype: wdt__P279 | wdt__P361 | wdt__P681 | wdt__P527 { iri STRING }]->
+(: @cellular_component_type),
+
+(chemical_compound_type: @wikidata_entity_type & wd__Q11173 OPEN { OPEN } ),
+
+(: @chemical_compound_type)
+-[chemical_compound_wdt__P3364_edgetype: wdt__P3364 { iri STRING }]->
+(: @chemical_compound_type),
+
+(: @chemical_compound_type)
+-[chemical_compound_wdt__P769_edgetype: wdt__P769 { iri STRING }]->
+(: @chemical_compound_type | @pharmacological_action_type),
+
+(: @chemical_compound_type)
+-[chemical_compound_wdt__P2868_edgetype: wdt__P2868 { iri STRING }]->
+(: @mechanism_of_action_type | @pharmacological_action_type),
+
+(: @chemical_compound_type)
+-[chemical_compound_wdt__P279_edgetype: wdt__P279 { iri STRING }]->
+(: @pharmacological_action_type),
+
+(: @chemical_compound_type)
+-[chemical_compound_wdt__P361_wdt__P527_edgetype: wdt__P361 | wdt__P527 { iri STRING }]->
+(: @medication_type),
+
+(: @chemical_compound_type)
+-[chemical_compound_wdt__P3489_edgetype: wdt__P3489 { iri STRING }]->
+(: @disease_type),
+
+(chromosome_type: @wikidata_entity_type & wd__Q37748 OPEN { OPEN } ),
+
+(disease_type: @wikidata_entity_type & wd__Q12136 OPEN { OPEN } ),
+
+(: @disease_type)
+-[disease_wdt__P279_wdt__P780_edgetype: wdt__P279 | wdt__P780 { iri STRING }]->
+(: @disease_type),
+
+(: @disease_type)
+-[disease_wdt__P828_edgetype: wdt__P828 { iri STRING }]->
+(: @taxon_type),
+
+(: @disease_type)
+-[disease_wdt__P2293_edgetype: wdt__P2293 { iri STRING }]->
+(: @gene_type),
+
+(: @disease_type)
+-[disease_wdt__P927_edgetype: wdt__P927 { iri STRING }]->
+(: @anatomical_structure_type),
+
+(: @disease_type)
+-[disease_wdt__P2176_wdt__P2175_edgetype: wdt__P2176 | wdt__P2175 { iri STRING }]->
+(: @medication_type | @chemical_compound_type | @therapeutic_use_type),
+
+(gene_type: @wikidata_entity_type & wd__Q7187 OPEN { OPEN } ),
+
+(: @gene_type)
+-[gene_wdt__P684_edgetype: wdt__P684 { iri STRING }]->
+(: @gene_type),
+
+(: @gene_type)
+-[gene_wdt__P2293_edgetype: wdt__P2293 { iri STRING }]->
+(: @disease_type),
+
+(: @gene_type)
+-[gene_wdt__P703_edgetype: wdt__P703 { iri STRING }]->
+(: @taxon_type),
+
+(: @gene_type)
+-[gene_wdt__P1057_edgetype: wdt__P1057 { iri STRING }]->
+(: @chromosome_type),
+
+(: @gene_type)
+-[gene_wdt__P682_edgetype: wdt__P682 { iri STRING }]->
+(: @biological_process_type),
+
+(: @gene_type)
+-[gene_wdt__P688_edgetype: wdt__P688 { iri STRING }]->
+(: @protein_type),
+
+(mechanism_of_action_type: @wikidata_entity_type & wd__Q3271540 OPEN { OPEN } ),
+
+(medication_type: @wikidata_entity_type & wd__Q12140 OPEN { OPEN } ),
+
+(: @medication_type)
+-[medication_wdt__P2175_edgetype: wdt__P2175 { iri STRING }]->
+(: @disease_type | @symptom_type),
+
+(: @medication_type)
+-[medication_wdt__P3780_edgetype: wdt__P3780 { iri STRING }]->
+(: @pharmaceutical_product_type),
+
+(: @medication_type)
+-[medication_wdt__P769_edgetype: wdt__P769 { iri STRING }]->
+(: @pharmacological_action_type | @therapeutic_use_type | @chemical_compound_type),
+
+(: @medication_type)
+-[medication_wdt__P279_edgetype: wdt__P279 { iri STRING }]->
+(: @pharmacological_action_type | @therapeutic_use_type),
+
+(: @medication_type)
+-[medication_wdt__P2868_edgetype: wdt__P2868 { iri STRING }]->
+(: @pharmacological_action_type | @therapeutic_use_type | @mechanism_of_action_type),
+
+(molecular_function_type: @wikidata_entity_type & wd__Q14860489 OPEN { OPEN } ),
+
+(: @molecular_function_type)
+-[molecular_function_edgetype: wdt__P361 | wdt__P527 | wdt__P279 { iri STRING }]->
+(: @molecular_function_type),
+
+(pharmaceutical_product_type: @wikidata_entity_type & wd__Q28885102 OPEN { OPEN } ),
+
+(: @pharmaceutical_product_type)
+-[pharmaceutical_product_wdt__P3780_wdt__P3781_edgetype: wdt__P3780 | wdt__P3781 { iri STRING }]->
+(: @therapeutic_use_type | @pharmacological_action_type | 
+   @chemical_compound_type | @medication_type),
+   
+(: @pharmaceutical_product_type)
+-[pharmaceutical_product_wdt__P4044_edgetype: wdt__P4044 { iri STRING }]->
+(: @disease_type),
+
+(pharmacological_action_type: @wikidata_entity_type & wd__Q50377224 OPEN { OPEN } ),
+
+(: @pharmacological_action_type)
+-[pharmacological_action_pharmaceutical_product_edgetype: wdt__P3780 | wdt__P3781 { iri STRING }]->
+(: @pharmaceutical_product_type),
+
+(: @pharmacological_action_type)
+-[pharmacological_action_disease_edgetype: wdt__P2175 | wdt__P2176 { iri STRING }]->
+(: @disease_type),
+
+(protein_domain_type: @wikidata_entity_type & wd__Q898273 OPEN { OPEN } ),
+
+(: @protein_domain_type)
+-[protein_domain_edgetype: wdt__P279 | wdt__P128 | wdt__P527 | wdt__P361 { iri STRING }]->
+(: @protein_domain_type),
+
+(protein_family_type: @wikidata_entity_type & wd__Q417841 OPEN { OPEN } ),
+
+(: @protein_family_type)
+-[protein_family_wdt__P527_edgetype: wdt__P527 { iri STRING }]->
+(: @protein_type),
+
+(: @protein_family_type)
+-[protein_family_wdt__P279_edgetype: wdt__P279 { iri STRING }]->
+(: @protein_family_type),
+
+(protein_type: @wikidata_entity_type & wd__Q8054 OPEN { OPEN } ),
+
+(: @protein_type)
+-[protein_type_wdt__P129_edgetype: wdt__P129 { iri STRING }]->
+(: @protein_type | @medication_type | @chemical_compound_type),
+
+(: @protein_type)
+-[protein_type_wdt__P361_wdt__P527_edgetype: wdt__P361 | wdt__P527 { iri STRING }]->
+(: @active_site_type | @protein_domain_type | @protein_family_type | @binding_site_type),
+
+(: @protein_type)
+-[protein_type_wdt__P680_edgetype: wdt__P680 { iri STRING }]->
+(: @molecular_function_type),
+
+(: @protein_type)
+-[protein_type_wdt__P681_edgetype: wdt__P681 { iri STRING }]->
+(: @protein_domain_type | @protein_family_type | @cellular_component_type | @anatomical_structure_type),
+
+(: @protein_type)
+-[protein_type_wdt__P682_edgetype: wdt__P682 { iri STRING }]->
+(: @biological_process_type),
+
+(: @protein_type)
+-[protein_type_wdt__P702_edgetype: wdt__P702 { iri STRING }]->
+(: @gene_type),
+
+(: @protein_type)
+-[protein_type_wdt__P703_edgetype: wdt__P703 { iri STRING }]->
+(: @taxon_type),
+
+(sequence_variant_type: @wikidata_entity_type & wd__Q15304597 OPEN { OPEN }),
+
+(: @sequence_variant_type)
+-[sequence_variant_wdt__P3433_edgetype: wdt__P3433 { iri STRING }]->
+(: @gene_type),
+
+(: @sequence_variant_type)
+-[sequence_variant_wdt__P1057_edgetype: wdt__P1057 { iri STRING }]->
+(: @chromosome_type),
+
+(: @sequence_variant_type)
+-[sequence_variant_wdt__P3354_wdt__P3355_edgetype: wdt__P3354 | wdt__P3355 { iri STRING }]->
+(: @chemical_compound_type | @medication_type),
+
+(supersecondary_structure_type: @wikidata_entity_type & wd__Q7644128 OPEN { OPEN }),
+
+(: @supersecondary_structure_type)
+-[supersecondary_structure_edgetype: wdt__P361 { iri STRING }]->
+(: @protein_type | @protein_family_type | @protein_domain_type),
+
+(symptom_type: @wikidata_entity_type & wd__Q169872 OPEN { OPEN }),
+
+(: @symptom_type)
+-[symptom_edgetype: wdt__P2176 { iri STRING }]->
+(: @chemical_compound_type),
+
+(taxon_type: @wikidata_entity_type & wd__Q16521 OPEN { OPEN }),
+
+(therapeutic_use_type: @wikidata_entity_type & wd__Q50379781 OPEN { OPEN })
+
+}

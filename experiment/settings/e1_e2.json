@@ -1,0 +1,226 @@
+{
+    "experiment_repeat": 5,
+    "sample_size": 10000000,
+    "timeout_minutes": 720,
+    "p": 1.0,
+    "settings": {
+        "warmup1_starwars": {
+            "folder": "starwars",
+            "schema": "starwars.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "starwarsa"
+            ],
+            "run": [
+                "find_typing"
+            ]
+        },
+        "warmup2_starwars": {
+            "folder": "starwars",
+            "schema": "starwars.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "starwarsa"
+            ],
+            "run": [
+                "find_typing"
+            ]
+        },
+        "warmup3_starwars": {
+            "folder": "starwars",
+            "schema": "starwars.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "starwarsa"
+            ],
+            "run": [
+                "find_typing"
+            ]
+        },
+        "starwars": {
+            "folder": "starwars",
+            "schema": "starwars.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "starwarsa"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "pole": {
+            "folder": "pole",
+            "schema": "pole.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "polea"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "snb": {
+            "folder": "snb",
+            "schema": "snb.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "snba"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "mb6": {
+            "folder": "mb6",
+            "schema": "mb6.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "mb6a"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "hetio": {
+            "folder": "hetio",
+            "schema": "hetio.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "hetioa"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "fib25": {
+            "folder": "fib25",
+            "schema": "fib25.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "fib25a"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "icij": {
+            "folder": "icij",
+            "schema": "icij.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "icija"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "genewiki": {
+            "folder": "gwiki",
+            "schema": "gwiki.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "gwikia"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "cord19": {
+            "folder": "cord19",
+            "schema": "cord19.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "cord19a"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        },
+        "twitch": {
+            "folder": "twitch",
+            "schema": "twitch.pgs",
+            "technique": [
+                "AUTOMATON",
+                "BRUTEFORCE",
+                "ILP",
+                "SAT"
+            ],
+            "data": [
+                "twitcha"
+            ],
+            "run": [
+                "find_typing",
+                "profile_find_typing"
+            ]
+        }
+    }
+}

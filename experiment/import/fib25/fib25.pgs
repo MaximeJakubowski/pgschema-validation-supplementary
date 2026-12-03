@@ -1,0 +1,103 @@
+CREATE NODE TYPE
+( MetaType :(Meta & medulla7column_Meta) {
+  logo String,
+  postHighAccuracyThreshold FLOAT,
+  preHPThreshold FLOAT,
+  postHPThreshold FLOAT,
+  meshHost String,
+  uuid String,
+  neuroglancerInfo String,
+  neuroglancerMeta String,
+  statusDefinitions String,
+  latestMutationId Long,
+  totalPreCount Long,
+  totalPostCount Long,
+  lastDatabaseEdit String,
+  superLevelRois LIST<String>,
+  primaryRois LIST<String>,
+  roiInfo String,
+  roiHierarchy String,
+  dataset String
+} );
+
+CREATE NODE TYPE
+( NeuronSegmentMedullaNeuronType :(Neuron & Segment & medulla7column_Neuron & medulla7column_Segment) {
+  roiInfo String,
+  OPTIONAL type String,
+  OPTIONAL distal Boolean,
+  OPTIONAL proximal Boolean,
+  bodyId Long,
+  pre Long,
+  post Long,
+  status String,
+  statusLabel String,
+  OPTIONAL cropped Boolean,
+  OPTIONAL instance String,
+  size Long
+} );
+
+CREATE NODE TYPE
+( NeuronSegmentMedullaSegmentType :(Neuron & Segment & medulla7column_Segment) {
+  roiInfo String,
+  OPTIONAL type String,
+  OPTIONAL distal Boolean,
+  OPTIONAL proximal Boolean,
+  bodyId Long,
+  pre Long,
+  post Long,
+  OPTIONAL status String,
+  OPTIONAL statusLabel String,
+  OPTIONAL cropped Boolean,
+  OPTIONAL instance String,
+  size Long
+} );
+
+CREATE NODE TYPE
+( SynapseSetType :(SynapseSet & medulla7column_SynapseSet));
+
+CREATE NODE TYPE
+( SynapseType :(Synapse & medulla7column_Synapse){
+  type String,
+  confidence FLOAT,
+  location STRING, -- used to be Point, but is a string here
+  OPTIONAL distal Boolean,
+  OPTIONAL proximal Boolean
+} );
+
+
+CREATE EDGE TYPE
+( : @SynapseSetType
+  | @NeuronSegmentMedullaNeuronType
+  | @NeuronSegmentMedullaSegmentType
+) - [ CONNECTS_TO_TYPE :CONNECTS_TO {
+  OPTIONAL roiInfo String,
+  OPTIONAL weight Long,
+  OPTIONAL weightHP Long
+} ] -> ( : @SynapseSetType
+         | @NeuronSegmentMedullaSegmentType
+         | @NeuronSegmentMedullaNeuronType
+);
+
+
+CREATE EDGE TYPE
+( : @SynapseSetType
+  | @NeuronSegmentMedullaNeuronType
+  | @NeuronSegmentMedullaSegmentType
+) - [ CONTAINS_TYPE :CONTAINS ] -> ( : @SynapseType | @SynapseSetType );
+
+CREATE EDGE TYPE
+( : @SynapseType )
+- [ SYNAPSES_TO_TYPE :SYNAPSES_TO ]
+-> ( : @SynapseType );
+
+
+CREATE GRAPH TYPE FIB25 LOOSE {
+  MetaType,
+  NeuronSegmentMedullaNeuronType,
+  NeuronSegmentMedullaSegmentType,
+  SynapseSetType,
+  SynapseType,
+  CONNECTS_TO_TYPE,
+  CONTAINS_TYPE,
+  SYNAPSES_TO_TYPE
+};
