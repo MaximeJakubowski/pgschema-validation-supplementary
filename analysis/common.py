@@ -12,7 +12,7 @@ import pandas as pd
 
 TECHNIQUES = ["AUTOMATON", "BRUTEFORCE", "ILP", "SAT"]
 PLOTTED = ["AUTOMATON", "BRUTEFORCE", "ILP"]
-LABELS = {"AUTOMATON": "Automaton", "BRUTEFORCE": "BruteForce", "ILP": "ILP", "SAT": "SAT"}
+LABELS = {"AUTOMATON": "Automaton", "BRUTEFORCE": "Lazy", "ILP": "ILP", "SAT": "SAT"}
 COLORS = {"AUTOMATON": "#2a78d6", "BRUTEFORCE": "#eb6834", "ILP": "#1baf7a", "SAT": "#52514e"}
 MARKERS = {"AUTOMATON": "o", "BRUTEFORCE": "s", "ILP": "D", "SAT": "^"}
 

@@ -9,10 +9,19 @@ Jacek Ciszewski, Jakub Kłos, Maxime Jakubowski, Dominik Tomaszuk and Filip Murl
 | Results of our runs (CSV) | Zenodo `10.5281/zenodo.24772223`: `paper_results.zip` |
 | Schemas | `experiment/import/<dataset>/*.pgs` |
 | Experiment setup (Docker, runner, settings) | `experiment/` |
-| Generator of the synthetic E4 inputs | `synthetic/` |
+| Generator of the synthetic E3 inputs | `synthetic/` |
 | Analysis (tables, figures, numbers of the paper) | `analysis/` |
 | Validation plugin: source code | `plugin_source/` |
 | Validation plugin: prebuilt jar | `experiment/plugins/` |
+
+## Names in the paper and in this repository
+
+| Paper | Repository |
+|---|---|
+| Automaton, Lazy, ILP, SAT | `AUTOMATON`, `BRUTEFORCE`, `ILP`, `SAT` |
+| E1: cost of typing | procedure `profileFindTyping` (runner key `profile_find_typing`) |
+| E2: validation at scale | procedure `timedFindTyping` (runner key `find_typing`) |
+| E3: adversarial types | procedure `timedPerElementFindTyping` (runner key `timed_per_element_find_typing`); files are named `e4` |
 
 ## Requirements
 
@@ -48,14 +57,14 @@ Jacek Ciszewski, Jakub Kłos, Maxime Jakubowski, Dominik Tomaszuk and Filip Murl
    | Cord19 | `experiment/import/cord19/cord19a.graphml` |
    | Twitch | `experiment/import/twitch/twitcha.graphml` |
 
-3. Generate the synthetic inputs of E4: `python3 synthetic/generate_e4.py`
+3. Generate the synthetic inputs of E3: `python3 synthetic/generate_e4.py`
 
 ## Run
 
 ```bash
 cd experiment
 ./run.sh settings/e1_e2.json   # E1 and E2 (about 2 days)
-./run.sh settings/e4.json      # E4 (about 1.5 hours)
+./run.sh settings/e4.json      # E3 (about 1.5 hours)
 ```
 
 Results are written to `experiment/results/e1_e2/` and `experiment/results/e4/`.
@@ -68,3 +77,8 @@ python3 analysis/e4.py    --results experiment/results/e4    --out output
 ```
 
 This computes the paper's tables, figures and numbers to `output/`. To use our results instead of your own, unzip `paper_results.zip` and pass `--results paper_results/e1_e2` and `--results paper_results/e4`.
+
+## Measurement details
+
+[MEASUREMENT.md](MEASUREMENT.md) describes what each experiment times (warm-ups, repetitions, time
+limits, the E3 instances) and where the results in `paper_results.zip` come from.

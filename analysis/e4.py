@@ -28,6 +28,7 @@ from matplotlib.ticker import FixedLocator, NullLocator
 from common import COLORS, COLUMN_WIDTH, GRID, INK, LABELS, MARKERS, result_files, style
 
 BASE = ["AUTOMATON", "BRUTEFORCE", "ILP"]  # run on the full grid and plotted
+CYCLE_MAX_N = 13  # largest odd cycle n plotted
 MAX_N = 16
 NAME = r"^(exp|cycle)_n(\d+)(?:_[A-Z_]+)?$"
 TYPE = {"exp": "ExpType", "cycle": "CycleType"}
@@ -172,12 +173,13 @@ def fig(cells, out):
     style_axis(ax_exp, "exp (&|)\nnode conforms", exp, 1)
     x_ticks(ax_exp, sorted(set(cells[cells.family == "exp"].n)), (1, 17))
 
-    cyc = [series(cells, "cycle", t, 1) for t in BASE]
+    # every technique was measured up to n=13 (only ILP at n=15): plot the common range
+    cyc = [series(cells, "cycle", t, 1).loc[:CYCLE_MAX_N] for t in BASE]
     for t, s in zip(BASE, cyc):
         line(ax_cyc, s, t)
     style_axis(ax_cyc, "cycle (&|&), odd $n$\nnode does not conform", cyc, 2)
-    odd = sorted(set(cells[(cells.family == "cycle") & (cells.n % 2 == 1)].n))
-    x_ticks(ax_cyc, odd, (4, 16))
+    odd = sorted(set(cells[(cells.family == "cycle") & (cells.n % 2 == 1) & (cells.n <= CYCLE_MAX_N)].n))
+    x_ticks(ax_cyc, odd, (4, CYCLE_MAX_N + 1))
 
     ax_exp.set_ylabel("time per node (ns, log)")
     handles = [Line2D([], [], color=COLORS[t], marker=MARKERS[t], markersize=3, linewidth=0.9,

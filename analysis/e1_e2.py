@@ -109,8 +109,8 @@ def e1(profile, out):
         stats[c] = p[c] / 1e3
     stats.round(3).to_csv(out / "e1_stats_us.csv", index=False)
 
-    claim(sec, "Typing is cheap: outliers up to about 0.1 s (max over all elements, s)",
-          fmt(p["max"].max() / 1e9, 3))
+    claim(sec, "Typing is cheap: outliers up to about 0.1 s (max over all elements, excl. SAT, s)",
+          fmt(p[p.technique != "SAT"]["max"].max() / 1e9, 3))
 
     no_sat = stats[stats.technique != "SAT"]
     for ent in ["nodes", "edges"]:
@@ -121,9 +121,9 @@ def e1(profile, out):
         claim(sec, f"median {ent[:-1]} cost excl. SAT, max (us)",
               f"{fmt(hi['median'])} ({hi.technique} on {NAMES[hi.settingName]})")
 
-    ratio = p["p99"] / p["median"]
-    claim(sec, "combinations with p99 within 2x of the median", f"{(ratio <= 2).sum()} of {len(p)}")
-    claim(sec, "largest p99/median", fmt(ratio.max(), 2))
+    ratio = no_sat["p99"] / no_sat["median"]
+    claim(sec, "combinations with p99 within 2x of the median, excl. SAT", f"{(ratio <= 2).sum()} of {len(no_sat)}")
+    claim(sec, "largest p99/median, excl. SAT", fmt(ratio.max(), 2))
 
     # Edge vs node cost.
     med = stats.pivot_table(index=["settingName", "technique"], columns="entityType", values="median")
@@ -151,10 +151,10 @@ def e1(profile, out):
     rank = pd.DataFrame(rows)
     rank.to_csv(out / "e1_rankings.csv", index=False)
     exc = rank[(rank.stat == "median") & ~rank.matches_expected]
-    claim(sec, "exceptions to Automaton < BruteForce < ILP < SAT by median",
+    claim(sec, "exceptions to Automaton < Lazy < ILP < SAT by median",
           "; ".join(f"{r.dataset} {r.entityType}: {r.order}" for r in exc.itertuples()) or "none")
     icij = med.loc["icij"]
-    claim(sec, "ICIJ nodes median, BruteForce vs Automaton (us)",
+    claim(sec, "ICIJ nodes median, Lazy vs Automaton (us)",
           f"{fmt(icij.loc['BRUTEFORCE', 'nodes'])} vs {fmt(icij.loc['AUTOMATON', 'nodes'])}")
 
     # Ratios of medians between algorithms.
@@ -166,29 +166,29 @@ def e1(profile, out):
     })
     rel.round(3).to_csv(out / "e1_relative.csv")
     faster = rel["BF/AUT"][rel["BF/AUT"] > 1]
-    claim(sec, "Automaton faster than BruteForce by median: up to (x)", fmt(faster.max()))
-    claim(sec, "Automaton vs BruteForce by median, smallest speedup where faster (x)", fmt(faster.min(), 2))
-    claim(sec, "ILP slower than BruteForce by median (x)", f"{fmt(rel['ILP/BF'].min())} to {fmt(rel['ILP/BF'].max())}")
+    claim(sec, "Automaton faster than Lazy by median: up to (x)", fmt(faster.max()))
+    claim(sec, "Automaton vs Lazy by median, smallest speedup where faster (x)", fmt(faster.min(), 2))
+    claim(sec, "ILP slower than Lazy by median (x)", f"{fmt(rel['ILP/BF'].min())} to {fmt(rel['ILP/BF'].max())}")
     sat = rel["SAT/ILP"].dropna()
     claim(sec, "SAT slower than ILP by median (x)", f"{fmt(sat.min())} to {fmt(sat.max())} (max at {sat.idxmax()})")
     claim(sec, "Twitch edges median, SAT vs ILP (us)",
           f"{fmt(piv.loc[('twitch', 'edges'), 'SAT'], 0)} vs {fmt(piv.loc[('twitch', 'edges'), 'ILP'], 0)}")
 
     # The hardest objects.
-    stats["iqr_ratio"] = stats.q3 / stats.q1
-    widest = stats.loc[stats.groupby(["settingName", "entityType"]).iqr_ratio.idxmax()]
-    claim(sec, "widest spread (q3/q1) per dataset/kind is Automaton for",
+    spread = no_sat.assign(iqr_ratio=no_sat.q3 / no_sat.q1)
+    widest = spread.loc[spread.groupby(["settingName", "entityType"]).iqr_ratio.idxmax()]
+    claim(sec, "widest spread (q3/q1) per dataset/kind, excl. SAT, is Automaton for",
           ", ".join(f"{NAMES[r.settingName]} {r.entityType}" for r in widest.itertuples() if r.technique == "AUTOMATON"))
     both = widest[widest.technique == "AUTOMATON"].groupby("settingName").size()
     claim(sec, "... for both nodes and edges", ", ".join(NAMES[d] for d in both[both == 2].index))
     p99 = stats.pivot_table(index=["settingName", "entityType"], columns="technique", values="p99")
     bf_better = p99[p99.BRUTEFORCE < p99.AUTOMATON].index
-    claim(sec, "BruteForce has a lower p99 than Automaton on",
+    claim(sec, "Lazy has a lower p99 than Automaton on",
           ", ".join(f"{NAMES[d]} {e}" for d, e in bf_better))
     gw = stats[(stats.settingName == "genewiki") & (stats.entityType == "edges")].set_index("technique")
-    claim(sec, "Genewiki edges q3, BruteForce vs Automaton (us)",
+    claim(sec, "Genewiki edges q3, Lazy vs Automaton (us)",
           f"{fmt(gw.loc['BRUTEFORCE', 'q3'], 0)} vs {fmt(gw.loc['AUTOMATON', 'q3'], 0)}")
-    claim(sec, "Genewiki edges median, Automaton vs BruteForce (us)",
+    claim(sec, "Genewiki edges median, Automaton vs Lazy (us)",
           f"{fmt(gw.loc['AUTOMATON', 'median'], 0)} vs {fmt(gw.loc['BRUTEFORCE', 'median'], 0)}")
 
 
@@ -203,9 +203,10 @@ def e2(summary, profile, out):
     b["n"] = b.groupby("settingName").numberOfElements.transform("max")
     b["T_total_s"] = b.T_total / 1e9
     b["E1_sum_s"] = b.E1_sum / 1e9
-    # Shares are relative to one validation pass (timeCountUDPResults), i.e. T_total without preparation.
-    b["typing_share"] = b.E1_sum / b.timeCountUDPResults
-    b["remainder_us_per_obj"] = (b.timeCountUDPResults - b.E1_sum) / b.n / 1e3
+    # Split of T_total (preparation included), as in the bars of the E2 figure: typing (the E1 sum) and
+    # the remainder (retrieval, iteration and preparation).
+    b["typing_share"] = b.E1_sum / b.T_total
+    b["remainder_us_per_obj"] = (b.T_total - b.E1_sum) / b.n / 1e3
     b["total_us_per_obj"] = b.T_total / b.n / 1e3
     b["prep_ms"] = b.timeCallUDP / 1e6
     b["scan_ns_per_obj"] = b.timeGraphElementCount / b.n
@@ -231,35 +232,40 @@ def e2(summary, profile, out):
     rel.round(3).to_csv(out / "e2_relative.csv")
     fastest = t.idxmin(axis=1)
     claim(sec, "Automaton is the fastest on every dataset", (fastest == "AUTOMATON").all())
-    for col, text in [("BF/AUT", "Automaton faster than BruteForce (x)"),
+    for col, text in [("BF/AUT", "Automaton faster than Lazy (x)"),
                       ("ILP/AUT", "Automaton faster than ILP (x)"),
                       ("SAT/ILP", "SAT slower than ILP where it completes (x)")]:
         v = rel[col].dropna()
         claim(sec, text, f"{fmt(v.min())} to {fmt(v.max())}")
     sat_tw = b[(b.settingName == "twitch") & (b.technique == "SAT")].iloc[0]
-    claim(sec, "Twitch SAT: summed E1 typing cost of one pass (min)", fmt(sat_tw.E1_sum_s / 60))
+    claim(sec, "Twitch SAT: T_total of one pass (min)", fmt(sat_tw.T_total_s / 60))
 
     claim(sec, "Where the time goes: preparation, max excl. Genewiki (ms)",
           fmt(done[done.settingName != "genewiki"].prep_ms.max(), 2))
     claim(sec, "Where the time goes: preparation on Genewiki (ms)",
           f"{fmt(done[done.settingName == 'genewiki'].prep_ms.min())} to "
           f"{fmt(done[done.settingName == 'genewiki'].prep_ms.max())}")
-    claim(sec, "typing share of the validation pass, T_total without preparation (%)",
-          f"{fmt(100 * done.typing_share.min())} to {fmt(100 * done.typing_share.max())}")
-    claim(sec, "remainder per object (us)",
-          f"{fmt(done.remainder_us_per_obj.min(), 2)} to {fmt(done.remainder_us_per_obj.max(), 2)}")
-    claim(sec, "scanning identifiers, max per object (ns)", fmt(done.scan_ns_per_obj.max()))
+    # The split is shown for the plotted algorithms only (SAT is omitted from the E2 figure).
+    claim(sec, "typing share of T_total, excl. SAT (%)",
+          f"{fmt(100 * no_sat.typing_share.min())} to {fmt(100 * no_sat.typing_share.max())}")
+    claim(sec, "remainder per object, excl. SAT (us)",
+          f"{fmt(no_sat.remainder_us_per_obj.min(), 2)} to {fmt(no_sat.remainder_us_per_obj.max(), 2)}")
+    rem_share = 1 - no_sat.set_index(["settingName", "technique"]).typing_share
+    aut_rem = rem_share.xs("AUTOMATON", level=1)
+    claim(sec, "remainder share for Automaton: StarWars, Twitch (%)",
+          f"{fmt(100 * aut_rem['starwars'])}, {fmt(100 * aut_rem['twitch'])}")
+    claim(sec, "remainder share for Automaton, max excl. StarWars (%)",
+          fmt(100 * aut_rem.drop("starwars").max()))
+    claim(sec, "scanning identifiers, max per object excl. StarWars (ns)",
+          fmt(done[done.settingName != "starwars"].scan_ns_per_obj.max()))
     big = aut.sort_values("n").tail(2)
     claim(sec, "scan share of Automaton T_total on the two largest datasets (%)",
           ", ".join(f"{NAMES[d]} {fmt(100 * r.scan_share, 2)}" for d, r in big.iterrows()))
-    rem_share = 1 - done.set_index(["settingName", "technique"]).typing_share
-    claim(sec, "remainder share for Automaton, max (%)", fmt(100 * rem_share.xs("AUTOMATON", level=1).max()))
     top = rem_share.groupby(level=0).idxmax().map(lambda x: x[1])
-    claim(sec, "datasets where Automaton has the highest remainder share",
+    claim(sec, "datasets where Automaton has the highest remainder share, excl. SAT",
           f"{(top == 'AUTOMATON').sum()} of {len(top)} (not: "
           f"{', '.join(NAMES[d] for d in top[top != 'AUTOMATON'].index)})")
-    claim(sec, "E1 sum below the validation pass time for every dataset and algorithm",
-          (done.E1_sum < done.timeCountUDPResults).all())
+    claim(sec, "E1 sum below T_total for every dataset and algorithm", (done.E1_sum < done.T_total).all())
 
     for ds in ["pole", "cord19", "genewiki", "icij"]:
         claim(sec, f"Scaling: Automaton total time per object on {NAMES[ds]} (us)",
